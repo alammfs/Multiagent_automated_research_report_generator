@@ -7,12 +7,14 @@ from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGener
 from langchain_openai import ChatOpenAI
 from langchain_groq import ChatGroq
 from logger import GLOBAL_LOGGER as log
-from exception.custom_exception import ProductAssistantException
+from exception.custom_exception import ResearchAnalystException
 import asyncio
+from dotenv import load_dotenv
 
 
 class ApiKeyManager:
     def __init__(self):
+        load_dotenv()
         self.api_keys = {
             "OPENAI_API_KEY": os.getenv("OPENAI_API_KEY"),
             "GOOGLE_API_KEY": os.getenv("GOOGLE_API_KEY"),
@@ -64,7 +66,7 @@ class ModelLoader:
             )
         except Exception as e:
             log.error("Error loading embedding model", error=str(e))
-            raise ProductAssistantException("Failed to load embedding model", sys)
+            raise ResearchAnalystException("Failed to load embedding model", sys)
 
 
     def load_llm(self):

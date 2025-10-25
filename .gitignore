@@ -3,10 +3,10 @@ __pycache__/
 *.py[oc]
 build/
 dist/
+logs/
 wheels/
 *.egg-info
 .env
-notebook/
 
 # Virtual environments
 .venv
